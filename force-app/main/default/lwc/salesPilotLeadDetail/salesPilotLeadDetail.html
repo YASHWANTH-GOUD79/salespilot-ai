@@ -1,0 +1,88 @@
+<template>
+    <div class="detail-shell">
+        <div class="detail-topbar slds-m-bottom_small">
+            <lightning-button label="Back to Leads" icon-name="utility:back" variant="neutral" onclick={handleBack}></lightning-button>
+            <div class="top-actions">
+                <lightning-button label="Check Duplicates" icon-name="utility:copy" onclick={handleCheckDuplicates} disabled={isBusy} class="slds-m-right_x-small"></lightning-button>
+                <lightning-button label="Edit Lead" icon-name="utility:edit" variant="brand" onclick={handleEdit} disabled={isBusy}></lightning-button>
+            </div>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="loading-box">
+                <lightning-spinner alternative-text="Loading lead details" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={leadRecord}>
+            <template lwc:if={hasDuplicates}>
+                <div class="slds-m-bottom_small">
+                    <c-sales-pilot-duplicate-warning matches={duplicateMatches} onopenlead={handleOpenLead}></c-sales-pilot-duplicate-warning>
+                </div>
+            </template>
+
+            <div class="slds-grid slds-wrap slds-gutters_small">
+                <div class="slds-col slds-size_1-of-1 slds-large-size_8-of-12">
+                    <article class="info-card slds-m-bottom_small">
+                        <div class="info-head">
+                            <div>
+                                <h2 class="lead-name">{leadRecord.Name}</h2>
+                                <p class="lead-company">{leadRecord.Company}</p>
+                            </div>
+                            <div class="badges">
+                                <span class="status-pill">{leadRecord.Status}</span>
+                                <template lwc:if={leadRecord.Duplicate_Flag__c}>
+                                    <span class="dup-pill">Duplicate Flagged</span>
+                                </template>
+                                <template lwc:if={leadRecord.Is_Escalated__c}>
+                                    <span class="esc-pill">Escalated</span>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="slds-grid slds-wrap slds-gutters_small field-grid">
+                            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Email</span>
+                                <span class="f-val">{emailDisplay}</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Phone</span>
+                                <span class="f-val">{phoneDisplay}</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Source</span>
+                                <span class="f-val">{sourceDisplay}</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Industry</span>
+                                <span class="f-val">{industryDisplay}</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Region</span>
+                                <span class="f-val">{regionDisplay}</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Owner</span>
+                                <span class="f-val">{ownerDisplay}</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <c-sales-pilot-lead-activity-timeline
+                        interactions={interactions}
+                        insights={insights}
+                        oninsightapproval={handleInsightApproval}
+                    ></c-sales-pilot-lead-activity-timeline>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
+                    <c-sales-pilot-lead-score-card
+                        lead-record={leadRecord}
+                        is-busy={isBusy}
+                        onrecalculate={handleRecalculate}
+                    ></c-sales-pilot-lead-score-card>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

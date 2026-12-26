@@ -1,0 +1,73 @@
+<template>
+    <section class="workspace-shell" aria-label="SalesPilot Lead Management Workspace">
+        <header class="ws-header slds-p-around_medium slds-m-bottom_medium">
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+                    <h1 class="ws-title">Lead Management Workspace</h1>
+                    <p class="ws-sub">Capture, qualify, score, and inspect Leads with deterministic intelligence.</p>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 header-actions">
+                    <lightning-button
+                        variant="brand"
+                        label="New Lead"
+                        icon-name="utility:add"
+                        onclick={handleNewLead}
+                    ></lightning-button>
+                </div>
+            </div>
+        </header>
+
+        <template lwc:if={errorMessage}>
+            <div class="error-banner slds-m-bottom_small" role="alert">
+                <span>{errorMessage}</span>
+                <lightning-button label="Dismiss" variant="base" onclick={handleDismissError}></lightning-button>
+            </div>
+        </template>
+
+        <template lwc:if={isDetailView}>
+            <c-sales-pilot-lead-detail
+                lead-record={selectedDetail.leadRecord}
+                interactions={selectedDetail.interactions}
+                insights={selectedDetail.insights}
+                duplicate-matches={duplicateMatches}
+                is-loading={isDetailLoading}
+                is-busy={isBusy}
+                onback={handleBackToList}
+                onedit={handleEditFromDetail}
+                oncheckduplicates={handleCheckDuplicates}
+                onrecalculate={handleRecalculate}
+                oninsightapproval={handleInsightApproval}
+                onopenlead={handleOpenLeadById}
+            ></c-sales-pilot-lead-detail>
+        </template>
+
+        <template lwc:else>
+            <div class="slds-m-bottom_small">
+                <c-sales-pilot-lead-filters
+                    is-loading={isListLoading}
+                    onfilterchange={handleFilterChange}
+                    onrefresh={handleRefreshList}
+                ></c-sales-pilot-lead-filters>
+            </div>
+
+            <c-sales-pilot-lead-list
+                records={records}
+                total-count={totalCount}
+                page-number={pageNumber}
+                page-size={pageSize}
+                is-loading={isListLoading}
+                onleadaction={handleLeadAction}
+                onpagechange={handlePageChange}
+            ></c-sales-pilot-lead-list>
+        </template>
+
+        <template lwc:if={showFormModal}>
+            <c-sales-pilot-lead-form
+                lead-record={editingLead}
+                is-saving={isSaving}
+                oncancel={handleCloseForm}
+                onsave={handleSaveLead}
+            ></c-sales-pilot-lead-form>
+        </template>
+    </section>
+</template>

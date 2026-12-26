@@ -1,0 +1,43 @@
+.table-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f8fafc;
+}
+
+.table-title { font-weight: 700; color: #0f172a; font-size: 0.9375rem; }
+.page-info { font-size: 0.75rem; color: #64748b; }
+.table-scroll { overflow-x: auto; }
+.loading-box { position: relative; min-height: 180px; }
+
+.pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #e5e7eb;
+    background: #f8fafc;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.pager-meta { font-size: 0.8125rem; color: #475569; }
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #64748b;
+}
+
+.empty-title { font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }
+.empty-sub { font-size: 0.875rem; }

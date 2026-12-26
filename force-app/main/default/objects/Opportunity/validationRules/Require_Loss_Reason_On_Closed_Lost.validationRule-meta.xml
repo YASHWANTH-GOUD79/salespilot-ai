@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Loss_Reason_On_Closed_Lost</fullName>
+    <active>true</active>
+    <description>Enforces win/loss analysis data quality.</description>
+    <errorConditionFormula>ISPICKVAL(StageName, &apos;Closed Lost&apos;) &amp;&amp; ISBLANK(TEXT(Loss_Reason__c))</errorConditionFormula>
+    <errorMessage>Please select a Loss Reason when closing an Opportunity as Lost.</errorMessage>
+</ValidationRule>

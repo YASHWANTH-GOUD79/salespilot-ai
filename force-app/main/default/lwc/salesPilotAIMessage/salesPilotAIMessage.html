@@ -1,0 +1,23 @@
+<template>
+    <div class={rowClass}>
+        <template if:true={isUser}>
+            <div class="user-bubble">
+                <div class="bubble-meta">You &middot; {message.timestamp}</div>
+                <div class="bubble-text">{message.text}</div>
+            </div>
+        </template>
+        <template if:false={isUser}>
+            <div class="assistant-container">
+                <c-sales-pilot-a-i-response-card
+                    response={message.response}
+                    facts-text={message.factsText}
+                    context-category={message.contextCategory}
+                    context-note={message.contextNote}
+                    is-busy={isBusy}
+                    onretry={handleRetry}>
+                </c-sales-pilot-a-i-response-card>
+                <div class="assistant-time">{message.timestamp}</div>
+            </div>
+        </template>
+    </div>
+</template>

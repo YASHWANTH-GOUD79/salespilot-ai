@@ -1,0 +1,20 @@
+<template>
+    <div class="status-bar" role="status" aria-label="AI assistant status">
+        <div class="status-left">
+            <span class={dotClass}></span>
+            <span class="status-label">{statusLabel}</span>
+            <template lwc:if={providerDisplay}>
+                <span class="meta-pill">Provider: {providerDisplay}</span>
+            </template>
+            <template lwc:if={modelDisplay}>
+                <span class="meta-pill" title="Requested / Returned model">Model: {modelDisplay}</span>
+            </template>
+        </div>
+        <div class="status-right">
+            <template lwc:if={hasLastTokens}>
+                <span class="token-note">Last response: {lastTokens} tokens</span>
+            </template>
+            <span class="budget-note">Default free-tier cap: 40 req/day</span>
+        </div>
+    </div>
+</template>

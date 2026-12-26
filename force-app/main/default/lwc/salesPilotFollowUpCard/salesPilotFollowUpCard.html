@@ -1,0 +1,42 @@
+<template>
+    <article class={cardClass} aria-label={item.subject}>
+        <div class="card-top">
+            <div class="title-block">
+                <button class="subject-btn" onclick={handleView}>{item.subject}</button>
+                <div class="lead-line">{leadSummary}</div>
+            </div>
+            <c-sales-pilot-follow-up-priority
+                classification={item.leadClassification}
+                priority={item.priority}
+                is-overdue={item.isOverdue}
+                is-escalated={item.isEscalated}
+                is-closed={item.isClosed}
+            ></c-sales-pilot-follow-up-priority>
+        </div>
+
+        <div class="meta-grid">
+            <span><strong>Assigned:</strong> {ownerDisplay}</span>
+            <span><strong>Due:</strong>
+                <template lwc:if={item.followUpDueAt}>
+                    <lightning-formatted-date-time value={item.followUpDueAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                </template>
+                <template lwc:else>{activityDateDisplay}</template>
+            </span>
+            <span><strong>Escalate:</strong>
+                <template lwc:if={item.escalationAt}>
+                    <lightning-formatted-date-time value={item.escalationAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                </template>
+                <template lwc:else>—</template>
+            </span>
+            <span><strong>Status:</strong> {item.status}</span>
+        </div>
+
+        <div class="card-actions">
+            <lightning-button label="Details" variant="neutral" onclick={handleView}></lightning-button>
+            <template lwc:if={canAct}>
+                <lightning-button label="Reschedule" variant="neutral" onclick={handleReschedule} disabled={isBusy}></lightning-button>
+                <lightning-button label="Complete" variant="success" onclick={handleComplete} disabled={isBusy}></lightning-button>
+            </template>
+        </div>
+    </article>
+</template>

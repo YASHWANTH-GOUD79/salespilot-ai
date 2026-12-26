@@ -1,0 +1,79 @@
+<template>
+    <div class="response-card">
+        <div class="card-header">
+            <span class="badge-label">
+                <lightning-icon icon-name="utility:einstein" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                SalesPilot AI Response
+            </span>
+            <span class={statusBadgeClass}>{statusText}</span>
+        </div>
+
+        <template if:true={hasWarnings}>
+            <div class="section section-warning" role="alert">
+                <div class="section-title">
+                    <lightning-icon icon-name="utility:warning" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                    Information Not Available / Notice
+                </div>
+                <p class="section-body">{warningMessage}</p>
+            </div>
+        </template>
+
+        <div class="section section-facts">
+            <div class="section-title">
+                <lightning-icon icon-name="utility:database" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                Salesforce Database Facts
+            </div>
+            <template if:true={hasFacts}>
+                <pre class="facts-text">{factsText}</pre>
+            </template>
+            <template if:false={hasFacts}>
+                <p class="section-muted">No Salesforce record context was attached to this request.</p>
+            </template>
+            <template if:true={contextNote}>
+                <p class="section-note">{contextNote}</p>
+            </template>
+        </div>
+
+        <div class="section section-ai">
+            <div class="section-title">
+                <lightning-icon icon-name="utility:sparkles" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                AI Recommendations
+            </div>
+            <template if:true={hasContent}>
+                <div class="ai-content">{content}</div>
+            </template>
+            <template if:false={hasContent}>
+                <p class="section-muted">No AI recommendation content was returned for this request.</p>
+            </template>
+            <p class="approval-note">
+                AI output is advisory only. Human review is required before updating CRM records, stages, owners, or sending emails.
+            </p>
+        </div>
+
+        <div class="card-footer">
+            <span class="meta-item">Context: <strong>{contextCategory}</strong></span>
+            <template if:true={providerName}>
+                <span class="meta-item">Provider: <strong>{providerName}</strong></span>
+            </template>
+            <template if:true={modelDisplay}>
+                <span class="meta-item">Model: <strong>{modelDisplay}</strong></span>
+            </template>
+            <template if:true={hasTokens}>
+                <span class="meta-item">Tokens: <strong>{totalTokens}</strong></span>
+            </template>
+            <template if:true={hasLatency}>
+                <span class="meta-item">Latency: <strong>{latencyMs} ms</strong></span>
+            </template>
+            <template if:true={canRetry}>
+                <lightning-button
+                    label="Retry"
+                    variant="base"
+                    icon-name="utility:refresh"
+                    onclick={handleRetry}
+                    disabled={isBusy}
+                    class="retry-btn">
+                </lightning-button>
+            </template>
+        </div>
+    </div>
+</template>

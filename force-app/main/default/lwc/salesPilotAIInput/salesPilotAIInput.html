@@ -1,0 +1,23 @@
+<template>
+    <div class="input-bar" role="form" aria-label="AI prompt input">
+        <textarea
+            class="prompt-box"
+            placeholder="Ask a sales question (Press Enter to send, Shift+Enter for new line)..."
+            value={promptText}
+            oninput={handleInput}
+            onkeydown={handleKeyDown}
+            disabled={isBusy}
+            rows="2"
+            aria-label="Prompt input"
+        ></textarea>
+        <div class="send-col">
+            <lightning-button
+                variant="brand"
+                label={sendLabel}
+                icon-name="utility:send"
+                onclick={handleSend}
+                disabled={isSendDisabled}
+            ></lightning-button>
+        </div>
+    </div>
+</template>

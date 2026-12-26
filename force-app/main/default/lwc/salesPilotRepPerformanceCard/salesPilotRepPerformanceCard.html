@@ -1,0 +1,14 @@
+<template>
+    <article class="rep-card" onclick={handleSelect} tabindex="0" role="button" onkeydown={handleKeyDown} aria-label={ariaLabel}>
+        <div class="rep-head">
+            <h3 class="rep-name">{repName}</h3>
+            <span class="conv-badge">{conversionRate}% Conv</span>
+        </div>
+        <div class="rep-metrics">
+            <div class="m-cell"><span class="m-lbl">Leads</span><span class="m-val">{leadsOwned}</span></div>
+            <div class="m-cell"><span class="m-lbl">Open Opps</span><span class="m-val">{openOpps}</span></div>
+            <div class="m-cell"><span class="m-lbl">Pipeline</span><span class="m-val"><lightning-formatted-number value={pipelineAmount} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number></span></div>
+            <div class="m-cell"><span class="m-lbl">Won</span><span class="m-val won"><lightning-formatted-number value={wonRevenue} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number></span></div>
+        </div>
+    </article>
+</template>

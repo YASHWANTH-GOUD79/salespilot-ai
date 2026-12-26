@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Insight_Type__c</fullName>
+    <description>Type of insight recorded.</description>
+    <label>Insight Type</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Score Snapshot</fullName>
+                <default>true</default>
+                <label>Score Snapshot</label>
+            </value>
+            <value>
+                <fullName>AI Lead Analysis</fullName>
+                <default>false</default>
+                <label>AI Lead Analysis</label>
+            </value>
+            <value>
+                <fullName>Customer Summary</fullName>
+                <default>false</default>
+                <label>Customer Summary</label>
+            </value>
+            <value>
+                <fullName>Email Draft</fullName>
+                <default>false</default>
+                <label>Email Draft</label>
+            </value>
+            <value>
+                <fullName>Next Action</fullName>
+                <default>false</default>
+                <label>Next Action</label>
+            </value>
+            <value>
+                <fullName>Objection Analysis</fullName>
+                <default>false</default>
+                <label>Objection Analysis</label>
+            </value>
+            <value>
+                <fullName>Opportunity Risk Summary</fullName>
+                <default>false</default>
+                <label>Opportunity Risk Summary</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

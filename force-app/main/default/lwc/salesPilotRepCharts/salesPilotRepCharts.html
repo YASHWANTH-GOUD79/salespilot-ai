@@ -1,0 +1,33 @@
+<template>
+    <div class="slds-grid slds-wrap slds-gutters_small" role="region" aria-label="Comparative rep charts">
+        <template for:each={chartConfigs} for:item="chart">
+            <div key={chart.key} class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-m-bottom_small">
+                <article class="chart-card">
+                    <h3 class="chart-title">{chart.title}</h3>
+                    <template lwc:if={chart.hasData}>
+                        <template for:each={chart.rows} for:item="r">
+                            <div key={r.key} class="bar-row">
+                                <div class="bar-meta">
+                                    <span class="bar-name">{r.name}</span>
+                                    <span class="bar-val">
+                                        <template lwc:if={chart.isCurrency}>
+                                            <lightning-formatted-number value={r.value} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+                                        </template>
+                                        <template lwc:elseif={chart.isPercent}>{r.value}%</template>
+                                        <template lwc:else>{r.value}</template>
+                                    </span>
+                                </div>
+                                <div class="bar-track" role="progressbar" aria-valuenow={r.pct} aria-valuemin="0" aria-valuemax="100">
+                                    <div class={chart.fillClass} style={r.style}></div>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <div class="empty-inline">No data in this range.</div>
+                    </template>
+                </article>
+            </div>
+        </template>
+    </div>
+</template>

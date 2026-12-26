@@ -1,0 +1,91 @@
+<template>
+    <section class="dashboard-shell" aria-label="SalesPilot AI Executive Dashboard">
+        <!-- Header -->
+        <header class="dash-header slds-p-around_medium slds-m-bottom_medium">
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+                    <div class="brand-row">
+                        <span class="brand-mark">SP</span>
+                        <div>
+                            <h1 class="brand-title">SALESPILOT AI</h1>
+                            <p class="brand-subtitle">Sales Intelligence &amp; Performance Overview</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 status-col">
+                    <span class="status-pill">Deterministic CRM Analytics</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filter Bar -->
+        <div class="slds-m-bottom_medium">
+            <c-sales-pilot-dashboard-filters
+                selected-range={rangePreset}
+                last-refreshed-label={lastRefreshedLabel}
+                is-loading={isLoading}
+                onfilterchange={handleFilterChange}
+                onrefresh={handleRefresh}
+            ></c-sales-pilot-dashboard-filters>
+        </div>
+
+        <!-- Error State -->
+        <template lwc:if={errorMessage}>
+            <div class="error-banner slds-m-bottom_medium" role="alert">
+                <div class="error-content">
+                    <lightning-icon icon-name="utility:error" variant="error" size="small" class="slds-m-right_small"></lightning-icon>
+                    <span>{errorMessage}</span>
+                </div>
+                <lightning-button label="Retry" variant="neutral" onclick={handleRefresh}></lightning-button>
+            </div>
+        </template>
+
+        <!-- Skeleton Loading State -->
+        <template lwc:if={showSkeleton}>
+            <div class="slds-grid slds-wrap slds-gutters_small" aria-busy="true" aria-label="Loading dashboard metrics">
+                <template for:each={skeletonItems} for:item="item">
+                    <div key={item} class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                        <div class="skeleton-card">
+                            <div class="skeleton-line short"></div>
+                            <div class="skeleton-line tall"></div>
+                            <div class="skeleton-line medium"></div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Dashboard Content -->
+        <template lwc:if={hasDashboard}>
+            <div class="slds-m-bottom_medium">
+                <c-sales-pilot-kpi-cards
+                    leads={dashboard.leads}
+                    opportunities={dashboard.opportunities}
+                    follow-ups={dashboard.followUps}
+                ></c-sales-pilot-kpi-cards>
+            </div>
+
+            <div class="slds-m-bottom_medium">
+                <c-sales-pilot-pipeline-chart
+                    opportunities={dashboard.opportunities}
+                ></c-sales-pilot-pipeline-chart>
+            </div>
+
+            <div class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12 slds-m-bottom_small">
+                    <c-sales-pilot-lead-analytics leads={dashboard.leads}></c-sales-pilot-lead-analytics>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12 slds-m-bottom_small">
+                    <c-sales-pilot-opportunity-analytics opportunities={dashboard.opportunities}></c-sales-pilot-opportunity-analytics>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12 slds-m-bottom_small">
+                    <c-sales-pilot-follow-up-analytics follow-ups={dashboard.followUps}></c-sales-pilot-follow-up-analytics>
+                </div>
+            </div>
+
+            <c-sales-pilot-activity-overview
+                rep-performance={dashboard.repPerformance}
+            ></c-sales-pilot-activity-overview>
+        </template>
+    </section>
+</template>

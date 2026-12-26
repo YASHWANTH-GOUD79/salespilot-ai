@@ -1,0 +1,126 @@
+<template>
+    <div class="detail-shell">
+        <div class="detail-topbar slds-m-bottom_small">
+            <lightning-button label="Back to Follow-Ups" icon-name="utility:back" variant="neutral" onclick={handleBack}></lightning-button>
+            <template lwc:if={canAct}>
+                <div class="top-actions">
+                    <lightning-button label="Reschedule" icon-name="utility:event" onclick={handleReschedule} disabled={isBusy} class="slds-m-right_x-small"></lightning-button>
+                    <lightning-button label="Complete Task" icon-name="utility:check" variant="success" onclick={handleComplete} disabled={isBusy}></lightning-button>
+                </div>
+            </template>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="loading-box">
+                <lightning-spinner alternative-text="Loading follow-up details" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={item}>
+            <div class="slds-grid slds-wrap slds-gutters_small">
+                <div class="slds-col slds-size_1-of-1 slds-large-size_7-of-12">
+                    <article class="info-card">
+                        <div class="info-head">
+                            <h2 class="card-heading">{item.subject}</h2>
+                            <c-sales-pilot-follow-up-priority
+                                classification={item.leadClassification}
+                                priority={item.priority}
+                                is-overdue={item.isOverdue}
+                                is-escalated={item.isEscalated}
+                                is-closed={item.isClosed}
+                            ></c-sales-pilot-follow-up-priority>
+                        </div>
+
+                        <div class="slds-grid slds-wrap slds-gutters_small field-grid">
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Status</span>
+                                <span class="f-val">{item.status}</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Priority</span>
+                                <span class="f-val">{item.priority}</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Assigned To</span>
+                                <span class="f-val">{ownerDisplay}</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Activity Date</span>
+                                <span class="f-val">{activityDateDisplay}</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Follow-Up Due At</span>
+                                <span class="f-val">
+                                    <template lwc:if={item.followUpDueAt}>
+                                        <lightning-formatted-date-time value={item.followUpDueAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                                    </template>
+                                    <template lwc:else>—</template>
+                                </span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Escalation At</span>
+                                <span class="f-val">
+                                    <template lwc:if={item.escalationAt}>
+                                        <lightning-formatted-date-time value={item.escalationAt} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                                    </template>
+                                    <template lwc:else>—</template>
+                                </span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1">
+                                <span class="f-label">Last Reminder</span>
+                                <span class="f-val">
+                                    <template lwc:if={item.lastReminderDateTime}>
+                                        <lightning-formatted-date-time value={item.lastReminderDateTime} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                                    </template>
+                                    <template lwc:else>None marked yet</template>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-12">
+                    <article class="info-card">
+                        <h3 class="section-title slds-m-bottom_small">Related Lead</h3>
+                        <template lwc:if={hasLead}>
+                            <div class="slds-grid slds-wrap slds-gutters_small field-grid">
+                                <div class="slds-col slds-size_1-of-1 slds-m-bottom_x-small">
+                                    <span class="f-label">Lead Name</span>
+                                    <span class="f-val">{item.leadName}</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                    <span class="f-label">Company</span>
+                                    <span class="f-val">{item.leadCompany}</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                    <span class="f-label">Score</span>
+                                    <span class="f-val">{leadScoreDisplay}/100</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                    <span class="f-label">Classification</span>
+                                    <span class="f-val">{item.leadClassification}</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                    <span class="f-label">Lead Status</span>
+                                    <span class="f-val">{item.leadStatus}</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                    <span class="f-label">Owner</span>
+                                    <span class="f-val">{item.leadOwnerName}</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                    <span class="f-label">Escalation</span>
+                                    <span class="f-val">{escalationText}</span>
+                                </div>
+                            </div>
+                            <lightning-button label="Open Lead Workspace" icon-name="utility:new_window" variant="brand-outline" onclick={handleOpenLeadWorkspace} stretch></lightning-button>
+                        </template>
+                        <template lwc:else>
+                            <div class="empty-inline">Related Lead is unavailable or not accessible.</div>
+                        </template>
+                    </article>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

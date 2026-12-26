@@ -1,0 +1,21 @@
+.chart-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    height: 100%;
+}
+.chart-title { font-size: 0.875rem; font-weight: 700; color: #0f172a; margin-bottom: 0.65rem; }
+.bar-row { margin-bottom: 0.5rem; }
+.bar-meta { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 0.15rem; }
+.bar-name { color: #334155; font-weight: 500; }
+.bar-val { color: #0f172a; font-weight: 700; }
+.bar-track { height: 0.5rem; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+.f-blue { background: #0176d3; }
+.f-indigo { background: #6366f1; }
+.f-sky { background: #0ea5e9; }
+.f-green { background: #10b981; }
+.f-amber { background: #f59e0b; }
+.empty-inline { font-size: 0.8rem; color: #94a3b8; padding: 0.75rem 0; }

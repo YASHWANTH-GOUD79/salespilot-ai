@@ -1,0 +1,60 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="lead-form-title" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 id="lead-form-title" class="slds-modal__title slds-hyphenate">{modalTitle}</h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+                <template lwc:if={errorMessage}>
+                    <div class="form-error slds-m-bottom_small" role="alert">{errorMessage}</div>
+                </template>
+
+                <div class="slds-grid slds-wrap slds-gutters_small">
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-input label="First Name" data-field="FirstName" value={form.FirstName} onchange={handleChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-input label="Last Name" data-field="LastName" value={form.LastName} onchange={handleChange} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-input label="Company" data-field="Company" value={form.Company} onchange={handleChange} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-input type="email" label="Email" data-field="Email" value={form.Email} onchange={handleChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-input type="tel" label="Phone" data-field="Phone" value={form.Phone} onchange={handleChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-input label="Industry" data-field="Industry" value={form.Industry} onchange={handleChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-combobox label="Lead Source" data-field="LeadSource" value={form.LeadSource} options={sourceOptions} onchange={handleChange}></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-combobox label="Status" data-field="Status" value={form.Status} options={statusOptions} onchange={handleChange}></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-combobox label="Region" data-field="Region__c" value={form.Region__c} options={regionOptions} onchange={handleChange}></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-combobox label="Budget Fit" data-field="Budget_Fit__c" value={form.Budget_Fit__c} options={budgetOptions} onchange={handleChange}></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-combobox label="Customer Interest" data-field="Customer_Interest__c" value={form.Customer_Interest__c} options={interestOptions} onchange={handleChange}></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-combobox label="Purchase Timeline" data-field="Purchase_Timeline__c" value={form.Purchase_Timeline__c} options={timelineOptions} onchange={handleChange}></lightning-combobox>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="slds-modal__footer">
+                <lightning-button label="Cancel" onclick={handleCancel} disabled={isSaving} class="slds-m-right_x-small"></lightning-button>
+                <lightning-button variant="brand" label={saveLabel} onclick={handleSave} disabled={isSaving}></lightning-button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

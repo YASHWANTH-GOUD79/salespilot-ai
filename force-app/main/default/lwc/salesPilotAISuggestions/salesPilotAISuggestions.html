@@ -1,0 +1,19 @@
+<template>
+    <div class="sug-wrap" role="region" aria-label="Suggested prompts">
+        <div class="sug-label">Suggested Questions</div>
+        <div class="sug-grid">
+            <template for:each={suggestions} for:item="s">
+                <button
+                    key={s.label}
+                    class="sug-chip"
+                    data-prompt={s.label}
+                    data-category={s.category}
+                    onclick={handlePick}
+                    disabled={isBusy}
+                >
+                    {s.label}
+                </button>
+            </template>
+        </div>
+    </div>
+</template>

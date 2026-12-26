@@ -1,0 +1,23 @@
+<template>
+    <div role="region" aria-label="Follow-up task list">
+        <template lwc:if={isLoading}>
+            <div class="loading-box">
+                <lightning-spinner alternative-text="Loading follow-up tasks" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={hasItems}>
+            <template for:each={items} for:item="item">
+                <c-sales-pilot-follow-up-card key={item.taskId} item={item} is-busy={isBusy}></c-sales-pilot-follow-up-card>
+            </template>
+        </template>
+
+        <template lwc:else>
+            <div class="empty-state">
+                <lightning-icon icon-name="standard:task" size="medium" class="slds-m-bottom_small"></lightning-icon>
+                <h3 class="empty-title">No follow-up tasks found</h3>
+                <p class="empty-sub">Adjust filters or create a follow-up task for an open Lead.</p>
+            </div>
+        </template>
+    </div>
+</template>

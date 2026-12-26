@@ -1,0 +1,66 @@
+<template>
+    <section class="workspace-shell" aria-label="SalesPilot Opportunity Pipeline Board">
+        <header class="ws-header slds-p-around_medium slds-m-bottom_medium">
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+                    <h1 class="ws-title">Opportunity Pipeline Board</h1>
+                    <p class="ws-sub">Track stages, deterministic deal health, and drag-and-drop progression.</p>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 header-actions">
+                    <lightning-button
+                        variant="brand"
+                        label="New Opportunity"
+                        icon-name="utility:add"
+                        onclick={handleNewOpportunity}
+                    ></lightning-button>
+                </div>
+            </div>
+        </header>
+
+        <template lwc:if={errorMessage}>
+            <div class="error-banner slds-m-bottom_small" role="alert">
+                <span>{errorMessage}</span>
+                <lightning-button label="Dismiss" variant="base" onclick={handleDismissError}></lightning-button>
+            </div>
+        </template>
+
+        <template lwc:if={isDetailView}>
+            <c-sales-pilot-opportunity-detail
+                opportunity-record={selectedDetail.opportunityRecord}
+                interactions={selectedDetail.interactions}
+                is-loading={isDetailLoading}
+                is-busy={isBusy}
+                onback={handleBackToBoard}
+                onedit={handleEditFromDetail}
+                onrecalculate={handleRecalculate}
+            ></c-sales-pilot-opportunity-detail>
+        </template>
+
+        <template lwc:else>
+            <div class="slds-m-bottom_small">
+                <c-sales-pilot-opportunity-filters
+                    is-loading={isLoading}
+                    onfilterchange={handleFilterChange}
+                    onrefresh={handleRefresh}
+                ></c-sales-pilot-opportunity-filters>
+            </div>
+
+            <c-sales-pilot-opportunity-kanban
+                columns={kanbanColumns}
+                is-loading={isLoading}
+                onselect={handleSelectOpportunity}
+                onstagechange={handleStageChange}
+            ></c-sales-pilot-opportunity-kanban>
+        </template>
+
+        <template lwc:if={showFormModal}>
+            <c-sales-pilot-opportunity-form
+                opportunity-record={editingOpp}
+                preset-stage={presetStage}
+                is-saving={isSaving}
+                oncancel={handleCloseForm}
+                onsave={handleSaveOpportunity}
+            ></c-sales-pilot-opportunity-form>
+        </template>
+    </section>
+</template>

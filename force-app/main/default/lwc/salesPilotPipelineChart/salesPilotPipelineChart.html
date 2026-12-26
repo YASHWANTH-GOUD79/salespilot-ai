@@ -1,0 +1,40 @@
+<template>
+    <article class="panel-card" aria-label="Sales pipeline chart">
+        <div class="panel-header">
+            <div>
+                <h2 class="panel-title">Sales Pipeline &amp; Forecast</h2>
+                <p class="panel-sub">Deterministic Forecast (Amount &times; Probability)</p>
+            </div>
+            <div class="legend">
+                <span class="leg-item"><span class="leg-dot dot-open"></span>Open Pipeline</span>
+                <span class="leg-item"><span class="leg-dot dot-weighted"></span>Weighted</span>
+                <span class="leg-item"><span class="leg-dot dot-won"></span>Closed Won</span>
+            </div>
+        </div>
+
+        <template lwc:if={hasData}>
+            <div class="bar-group">
+                <template for:each={summaryBars} for:item="bar">
+                    <div key={bar.label} class="pipeline-row">
+                        <div class="bar-meta">
+                            <span class="bar-label">{bar.label}</span>
+                            <span class="bar-amount">
+                                <lightning-formatted-number value={bar.value} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+                            </span>
+                        </div>
+                        <div class="track" role="progressbar" aria-valuenow={bar.percent} aria-valuemin="0" aria-valuemax="100" aria-label={bar.ariaLabel}>
+                            <div class={bar.fillClass} style={bar.style}></div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <div class="empty-state">
+                <lightning-icon icon-name="utility:chart" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                <p>No pipeline revenue recorded for the selected date range.</p>
+            </div>
+        </template>
+    </article>
+</template>

@@ -1,0 +1,26 @@
+<template>
+    <template lwc:if={hasMatches}>
+        <div class="dup-banner" role="alert">
+            <div class="dup-head">
+                <lightning-icon icon-name="utility:warning" variant="warning" size="small" class="slds-m-right_x-small"></lightning-icon>
+                <strong>Potential Duplicate Lead(s) Detected ({matches.length})</strong>
+            </div>
+            <p class="dup-note">Review these matches carefully. SalesPilot AI never auto-merges or deletes Lead records.</p>
+            <ul class="dup-list">
+                <template for:each={matchRows} for:item="m">
+                    <li key={m.key} class="dup-item">
+                        <span class="dup-reason">{m.matchReason}</span>
+                        <template lwc:if={m.matchedLeadId}>
+                            <lightning-button
+                                variant="base"
+                                label="Open Matched Lead"
+                                data-id={m.matchedLeadId}
+                                onclick={handleOpenMatch}
+                            ></lightning-button>
+                        </template>
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </template>
+</template>

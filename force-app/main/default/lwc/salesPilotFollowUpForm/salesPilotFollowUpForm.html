@@ -1,0 +1,48 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="fu-modal-title" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 id="fu-modal-title" class="slds-modal__title">{modalTitle}</h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+                <template lwc:if={errorMessage}>
+                    <div class="form-error slds-m-bottom_small" role="alert">{errorMessage}</div>
+                </template>
+
+                <template lwc:if={isCreateMode}>
+                    <p class="hint slds-m-bottom_small">
+                        Due date and escalation timestamps are automatically calculated from the Lead's active Follow-Up Policy.
+                    </p>
+                    <lightning-combobox
+                        label="Select Open Lead"
+                        placeholder="Choose a Lead..."
+                        value={selectedLeadId}
+                        options={leadComboOptions}
+                        onchange={handleLeadChange}
+                        required
+                    ></lightning-combobox>
+                </template>
+
+                <template lwc:else>
+                    <p class="hint slds-m-bottom_small">
+                        Rescheduling recalculates the escalation deadline from the Lead's policy and resets reminder tracking.
+                    </p>
+                    <lightning-input
+                        type="datetime"
+                        label="New Follow-Up Due Date/Time"
+                        value={newDueAt}
+                        onchange={handleDateTimeChange}
+                        required
+                    ></lightning-input>
+                </template>
+            </div>
+
+            <footer class="slds-modal__footer">
+                <lightning-button label="Cancel" onclick={handleCancel} disabled={isSaving} class="slds-m-right_x-small"></lightning-button>
+                <lightning-button variant="brand" label={submitLabel} onclick={handleSubmit} disabled={isSaving}></lightning-button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

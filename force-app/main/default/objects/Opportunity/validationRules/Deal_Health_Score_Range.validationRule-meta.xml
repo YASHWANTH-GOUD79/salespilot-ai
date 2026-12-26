@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Health_Score_Range</fullName>
+    <active>true</active>
+    <description>Enforces valid deal health range.</description>
+    <errorConditionFormula>NOT(ISBLANK(Deal_Health_Score__c)) &amp;&amp; (Deal_Health_Score__c &lt; 0 || Deal_Health_Score__c &gt; 100)</errorConditionFormula>
+    <errorMessage>Deal Health Score must be between 0 and 100.</errorMessage>
+</ValidationRule>

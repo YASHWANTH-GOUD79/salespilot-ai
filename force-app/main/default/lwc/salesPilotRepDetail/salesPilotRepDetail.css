@@ -1,0 +1,15 @@
+.detail-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1.125rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+.detail-head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.rep-title { font-size: 1.25rem; font-weight: 800; color: #0f172a; }
+.stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.625rem; padding: 0.75rem; }
+.s-lbl { display: block; font-size: 0.7rem; color: #64748b; text-transform: uppercase; }
+.s-val { display: block; font-size: 1.25rem; font-weight: 800; color: #0f172a; }
+.s-val.won { color: #059669; }
+.s-val.overdue { color: #d97706; }
+.note-box { font-size: 0.75rem; color: #64748b; background: #f8fafc; border-left: 3px solid #94a3b8; padding: 0.5rem 0.75rem; border-radius: 0.375rem; }

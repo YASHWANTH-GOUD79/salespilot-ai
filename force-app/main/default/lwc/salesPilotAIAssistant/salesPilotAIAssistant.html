@@ -1,0 +1,82 @@
+<template>
+    <div class="assistant-shell">
+        <div class="assistant-header">
+            <div class="header-left">
+                <lightning-icon icon-name="standard:einstein_gpt" size="medium" class="slds-m-right_small"></lightning-icon>
+                <div>
+                    <h1 class="page-title">SalesPilot AI Assistant</h1>
+                    <p class="page-subtitle">Grounded Sales Intelligence &amp; Recommendations</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <c-sales-pilot-a-i-status
+                    is-enabled={aiEnabled}
+                    provider-name={lastProviderName}
+                    requested-model={lastRequestedModel}
+                    returned-model={lastReturnedModel}
+                    last-tokens={lastTokens}>
+                </c-sales-pilot-a-i-status>
+                <lightning-button
+                    label="Clear"
+                    icon-name="utility:delete"
+                    variant="neutral"
+                    onclick={handleClear}
+                    disabled={isClearDisabled}
+                    class="slds-m-left_small">
+                </lightning-button>
+            </div>
+        </div>
+
+        <template if:true={statusError}>
+            <div class="error-banner" role="alert">
+                <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                <span>{statusError}</span>
+            </div>
+        </template>
+
+        <div class="workspace-grid">
+            <aside class="side-panel">
+                <c-sales-pilot-a-i-context-panel
+                    selected-category={selectedCategory}
+                    context-note={lastContextNote}
+                    record-id={recordId}
+                    is-busy={isBusy}
+                    oncategorychange={handleCategoryChange}>
+                </c-sales-pilot-a-i-context-panel>
+
+                <div class="panel-spacer"></div>
+
+                <c-sales-pilot-a-i-suggestions
+                    is-busy={isBusy}
+                    onselectsuggestion={handleSelectSuggestion}>
+                </c-sales-pilot-a-i-suggestions>
+
+                <div class="privacy-card">
+                    <div class="privacy-title">
+                        <lightning-icon icon-name="utility:lock" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                        Privacy &amp; Safety
+                    </div>
+                    <p class="privacy-text">
+                        Conversation history is kept in memory only for this session and never saved to browser storage.
+                        PII is stripped before sending context. No CRM records are modified automatically.
+                    </p>
+                </div>
+            </aside>
+
+            <main class="main-panel">
+                <c-sales-pilot-a-i-chat-window
+                    messages={messages}
+                    is-busy={isBusy}
+                    onretry={handleRetry}>
+                </c-sales-pilot-a-i-chat-window>
+
+                <div class="input-wrapper">
+                    <c-sales-pilot-a-i-input
+                        is-busy={isBusy}
+                        onsendprompt={handleSendPrompt}>
+                    </c-sales-pilot-a-i-input>
+                </div>
+            </main>
+        </div>
+    </div>
+</template>

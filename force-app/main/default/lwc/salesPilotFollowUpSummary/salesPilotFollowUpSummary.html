@@ -1,0 +1,15 @@
+<template>
+    <div role="region" aria-label="Follow-up KPI summary">
+        <div class="slds-grid slds-wrap slds-gutters_small">
+            <template for:each={cards} for:item="c">
+                <div key={c.key} class="slds-col slds-size_1-of-2 slds-small-size_1-of-4 slds-large-size_auto kpi-col slds-m-bottom_small">
+                    <div class={c.cssClass}>
+                        <div class="kpi-label">{c.label}</div>
+                        <div class="kpi-value">{c.value}</div>
+                    </div>
+                </div>
+            </template>
+        </div>
+        <div class="scope-note">Counts reflect up to 200 most recent accessible SalesPilot follow-up Tasks.</div>
+    </div>
+</template>

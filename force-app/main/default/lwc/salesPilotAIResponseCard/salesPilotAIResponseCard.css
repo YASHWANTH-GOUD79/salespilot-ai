@@ -1,0 +1,142 @@
+.response-card {
+    background: #ffffff;
+    border: 1px solid #d8dde6;
+    border-radius: 0.75rem;
+    padding: 0.875rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.625rem;
+}
+
+.badge-label {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #014486;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.status-pill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+}
+
+.status-ok {
+    background: #e3f5ec;
+    color: #196b3d;
+}
+
+.status-warn {
+    background: #fef3dc;
+    color: #8a5300;
+}
+
+.status-err {
+    background: #fdecec;
+    color: #a61b1b;
+}
+
+.section {
+    border-radius: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.35rem;
+}
+
+.section-warning {
+    background: #fff8e6;
+    border: 1px solid #f0c36d;
+    color: #704400;
+}
+
+.section-facts {
+    background: #f4f6f9;
+    border: 1px solid #e0e5ee;
+    color: #181818;
+}
+
+.section-ai {
+    background: #eef6ff;
+    border: 1px solid #cfe3fb;
+    color: #181818;
+}
+
+.facts-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    margin: 0;
+    color: #2e3440;
+}
+
+.ai-content {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #181818;
+}
+
+.section-body {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.section-muted {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #5f6c7b;
+    font-style: italic;
+}
+
+.section-note {
+    margin: 0.35rem 0 0;
+    font-size: 0.72rem;
+    color: #5f6c7b;
+}
+
+.approval-note {
+    margin: 0.5rem 0 0;
+    font-size: 0.72rem;
+    color: #3e5b7a;
+    border-top: 1px solid #d5e6fa;
+    padding-top: 0.35rem;
+}
+
+.card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.625rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #eceff4;
+    font-size: 0.72rem;
+    color: #5f6c7b;
+}
+
+.retry-btn {
+    margin-left: auto;
+}

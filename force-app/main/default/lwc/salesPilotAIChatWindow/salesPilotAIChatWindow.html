@@ -1,0 +1,30 @@
+<template>
+    <div class="chat-scroll" data-id="scrollContainer" role="log" aria-live="polite">
+        <template if:true={isEmpty}>
+            <div class="empty-state">
+                <lightning-icon icon-name="utility:einstein" size="large" class="empty-icon"></lightning-icon>
+                <h2 class="empty-title">Ask SalesPilot AI</h2>
+                <p class="empty-subtitle">
+                    Get grounded insights on leads, opportunities, overdue follow-ups, and pipeline performance.
+                    All responses clearly separate verified Salesforce database facts from AI recommendations.
+                </p>
+            </div>
+        </template>
+
+        <template for:each={messages} for:item="msg">
+            <c-sales-pilot-a-i-message
+                key={msg.id}
+                message={msg}
+                is-busy={isBusy}
+                onretry={handleRetry}>
+            </c-sales-pilot-a-i-message>
+        </template>
+
+        <template if:true={isBusy}>
+            <div class="thinking-row">
+                <lightning-spinner alternative-text="Analyzing with SalesPilot AI" size="small"></lightning-spinner>
+                <span class="thinking-text">Gathering authorized Salesforce context and generating response...</span>
+            </div>
+        </template>
+    </div>
+</template>

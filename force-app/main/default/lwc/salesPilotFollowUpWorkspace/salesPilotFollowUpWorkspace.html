@@ -1,0 +1,73 @@
+<template>
+    <section class="workspace-shell" aria-label="SalesPilot Follow-Up Manager">
+        <header class="ws-header slds-p-around_medium slds-m-bottom_medium">
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+                    <h1 class="ws-title">Follow-Up Manager</h1>
+                    <p class="ws-sub">Track SalesPilot follow-up tasks, exact SLA deadlines, and Lead escalations.</p>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 header-actions">
+                    <lightning-button
+                        variant="brand"
+                        label="New Follow-Up"
+                        icon-name="utility:add"
+                        onclick={handleOpenCreate}
+                    ></lightning-button>
+                </div>
+            </div>
+        </header>
+
+        <template lwc:if={errorMessage}>
+            <div class="error-banner slds-m-bottom_small" role="alert">
+                <span>{errorMessage}</span>
+                <lightning-button label="Dismiss" variant="base" onclick={handleDismissError}></lightning-button>
+            </div>
+        </template>
+
+        <template lwc:if={isDetailView}>
+            <c-sales-pilot-follow-up-detail
+                item={selectedItem}
+                is-loading={isDetailLoading}
+                is-busy={isBusy}
+                onback={handleBackToList}
+                onrescheduletask={handleOpenReschedule}
+                oncompletetask={handleCompleteTask}
+            ></c-sales-pilot-follow-up-detail>
+        </template>
+
+        <template lwc:else>
+            <div class="slds-m-bottom_small">
+                <c-sales-pilot-follow-up-summary summary={summary}></c-sales-pilot-follow-up-summary>
+            </div>
+
+            <div class="slds-m-bottom_small">
+                <c-sales-pilot-follow-up-filters
+                    is-loading={isLoading}
+                    onfilterchange={handleFilterChange}
+                    onrefresh={handleRefresh}
+                ></c-sales-pilot-follow-up-filters>
+            </div>
+
+            <c-sales-pilot-follow-up-list
+                items={filteredItems}
+                is-loading={isLoading}
+                is-busy={isBusy}
+                onviewtask={handleViewTask}
+                onrescheduletask={handleOpenReschedule}
+                oncompletetask={handleCompleteTask}
+            ></c-sales-pilot-follow-up-list>
+        </template>
+
+        <template lwc:if={showModal}>
+            <c-sales-pilot-follow-up-form
+                mode={modalMode}
+                lead-options={leadOptions}
+                target-item={modalTargetItem}
+                is-saving={isSaving}
+                oncancel={handleCloseModal}
+                onsubmitcreate={handleSubmitCreate}
+                onsubmitreschedule={handleSubmitReschedule}
+            ></c-sales-pilot-follow-up-form>
+        </template>
+    </section>
+</template>

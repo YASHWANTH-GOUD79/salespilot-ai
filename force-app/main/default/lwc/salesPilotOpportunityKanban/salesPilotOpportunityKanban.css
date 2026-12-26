@@ -1,0 +1,24 @@
+.board-scroll {
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+}
+
+.board-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+}
+
+.loading-box {
+    position: relative;
+    min-height: 240px;
+}
+
+.empty-board {
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 3rem 1rem;
+    color: #64748b;
+}

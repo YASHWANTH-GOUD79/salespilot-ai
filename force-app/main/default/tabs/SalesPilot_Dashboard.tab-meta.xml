@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>SalesPilot AI Executive Sales Intelligence &amp; Performance Dashboard.</description>
+    <flexiPage>SalesPilot_Dashboard</flexiPage>
+    <label>Executive Dashboard</label>
+    <motif>Custom62: Chalkboard</motif>
+</CustomTab>

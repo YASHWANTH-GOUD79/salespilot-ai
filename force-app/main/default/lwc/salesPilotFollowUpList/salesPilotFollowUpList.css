@@ -1,0 +1,13 @@
+.loading-box { position: relative; min-height: 200px; }
+
+.empty-state {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #64748b;
+}
+
+.empty-title { font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }
+.empty-sub { font-size: 0.875rem; }

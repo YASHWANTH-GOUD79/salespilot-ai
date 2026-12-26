@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Parent_Record</fullName>
+    <active>true</active>
+    <description>Ensures every insight belongs to a parent CRM record.</description>
+    <errorConditionFormula>ISBLANK(Lead__c) &amp;&amp; ISBLANK(Opportunity__c)</errorConditionFormula>
+    <errorMessage>A Lead Insight must be linked to a Lead or an Opportunity.</errorMessage>
+</ValidationRule>

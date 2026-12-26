@@ -1,0 +1,52 @@
+<template>
+    <article class="panel-card" aria-label="Lead analytics">
+        <div class="panel-header">
+            <h2 class="panel-title">Lead Intelligence</h2>
+            <span class="panel-badge">{totalLeads} Total</span>
+        </div>
+
+        <template lwc:if={hasData}>
+            <div class="sub-heading">Classification Breakdown</div>
+            <div class="bar-list">
+                <template for:each={classificationRows} for:item="row">
+                    <div key={row.label} class="bar-row">
+                        <div class="bar-meta">
+                            <span class="bar-label">{row.label}</span>
+                            <span class="bar-value">{row.count} ({row.percent}%)</span>
+                        </div>
+                        <div class="bar-track" role="progressbar" aria-valuenow={row.percent} aria-valuemin="0" aria-valuemax="100" aria-label={row.ariaLabel}>
+                            <div class={row.fillClass} style={row.style}></div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <div class="sub-heading slds-m-top_medium">Lead Source Distribution</div>
+            <template lwc:if={hasSources}>
+                <div class="bar-list">
+                    <template for:each={sourceRows} for:item="row">
+                        <div key={row.label} class="bar-row">
+                            <div class="bar-meta">
+                                <span class="bar-label">{row.label}</span>
+                                <span class="bar-value">{row.count} ({row.percent}%)</span>
+                            </div>
+                            <div class="bar-track" role="progressbar" aria-valuenow={row.percent} aria-valuemin="0" aria-valuemax="100">
+                                <div class="bar-fill fill-blue" style={row.style}></div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+            <template lwc:else>
+                <div class="empty-inline">No lead sources recorded yet.</div>
+            </template>
+        </template>
+
+        <template lwc:else>
+            <div class="empty-state">
+                <lightning-icon icon-name="utility:info" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                <p>No leads found for the selected date range.</p>
+            </div>
+        </template>
+    </article>
+</template>

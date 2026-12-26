@@ -1,0 +1,98 @@
+<template>
+    <div class="detail-shell">
+        <div class="detail-topbar slds-m-bottom_small">
+            <lightning-button label="Back to Pipeline" icon-name="utility:back" variant="neutral" onclick={handleBack}></lightning-button>
+            <lightning-button label="Edit Opportunity" icon-name="utility:edit" variant="brand" onclick={handleEdit} disabled={isBusy}></lightning-button>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="loading-box">
+                <lightning-spinner alternative-text="Loading opportunity details" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={opportunityRecord}>
+            <div class="slds-grid slds-wrap slds-gutters_small">
+                <div class="slds-col slds-size_1-of-1 slds-large-size_8-of-12">
+                    <article class="info-card slds-m-bottom_small">
+                        <div class="info-head">
+                            <div>
+                                <h2 class="opp-name">{opportunityRecord.Name}</h2>
+                                <p class="opp-account">{accountDisplay}</p>
+                            </div>
+                            <span class="stage-pill">{opportunityRecord.StageName}</span>
+                        </div>
+
+                        <div class="slds-grid slds-wrap slds-gutters_small field-grid">
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Amount</span>
+                                <span class="f-val">
+                                    <lightning-formatted-number value={amountDisplay} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+                                </span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Probability</span>
+                                <span class="f-val">{probabilityDisplay}%</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Close Date</span>
+                                <span class="f-val">{closeDateDisplay}</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Owner</span>
+                                <span class="f-val">{ownerDisplay}</span>
+                            </div>
+                            <template lwc:if={opportunityRecord.Loss_Reason__c}>
+                                <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                    <span class="f-label">Loss Reason</span>
+                                    <span class="f-val">{opportunityRecord.Loss_Reason__c}</span>
+                                </div>
+                            </template>
+                            <div class="slds-col slds-size_1-of-2 slds-m-bottom_x-small">
+                                <span class="f-label">Last Activity</span>
+                                <span class="f-val">{lastActivityDisplay}</span>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1">
+                                <span class="f-label">Description</span>
+                                <span class="f-val">{descriptionDisplay}</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="info-card">
+                        <h3 class="section-title slds-m-bottom_small">Sales Interactions ({interactionCount})</h3>
+                        <template lwc:if={hasInteractions}>
+                            <ul class="int-list">
+                                <template for:each={interactions} for:item="item">
+                                    <li key={item.Id} class="int-row">
+                                        <div class="int-top">
+                                            <strong>{item.Interaction_Type__c}</strong>
+                                            <span class="int-date">
+                                                <lightning-formatted-date-time value={item.Interaction_Date__c} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
+                                            </span>
+                                        </div>
+                                        <div class="int-meta">{item.Outcome__c} &bull; {item.Sentiment__c}</div>
+                                        <template lwc:if={item.Notes__c}>
+                                            <p class="int-notes">{item.Notes__c}</p>
+                                        </template>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+                        <template lwc:else>
+                            <div class="empty-inline">No Sales Interactions linked to this Opportunity yet.</div>
+                        </template>
+                    </article>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
+                    <c-sales-pilot-opportunity-health-card
+                        opportunity={opportunityRecord}
+                        is-busy={isBusy}
+                        onrecalculate={handleRecalculate}
+                    ></c-sales-pilot-opportunity-health-card>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

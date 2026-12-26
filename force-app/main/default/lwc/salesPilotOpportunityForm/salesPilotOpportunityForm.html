@@ -1,0 +1,47 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="opp-form-title" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 id="opp-form-title" class="slds-modal__title slds-hyphenate">{modalTitle}</h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+                <template lwc:if={errorMessage}>
+                    <div class="form-error slds-m-bottom_small" role="alert">{errorMessage}</div>
+                </template>
+
+                <div class="slds-grid slds-wrap slds-gutters_small">
+                    <div class="slds-col slds-size_1-of-1 slds-m-bottom_x-small">
+                        <lightning-input label="Opportunity Name" data-field="Name" value={form.Name} onchange={handleChange} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-combobox label="Stage" data-field="StageName" value={form.StageName} options={stageOptions} onchange={handleChange} required></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-input type="date" label="Close Date" data-field="CloseDate" value={form.CloseDate} onchange={handleChange} required></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-input type="number" formatter="currency" label="Amount" data-field="Amount" value={form.Amount} onchange={handleChange}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-m-bottom_x-small">
+                        <lightning-input type="number" min="0" max="100" label="Probability (%)" data-field="Probability" value={form.Probability} onchange={handleChange}></lightning-input>
+                    </div>
+                    <template lwc:if={isClosedLost}>
+                        <div class="slds-col slds-size_1-of-1 slds-m-bottom_x-small">
+                            <lightning-combobox label="Loss Reason" data-field="Loss_Reason__c" value={form.Loss_Reason__c} options={lossReasonOptions} onchange={handleChange} required></lightning-combobox>
+                        </div>
+                    </template>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-textarea label="Description" data-field="Description" value={form.Description} onchange={handleChange}></lightning-textarea>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="slds-modal__footer">
+                <lightning-button label="Cancel" onclick={handleCancel} disabled={isSaving} class="slds-m-right_x-small"></lightning-button>
+                <lightning-button variant="brand" label={saveLabel} onclick={handleSave} disabled={isSaving}></lightning-button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

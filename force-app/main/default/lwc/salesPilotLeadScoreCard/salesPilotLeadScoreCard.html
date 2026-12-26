@@ -1,0 +1,66 @@
+<template>
+    <article class="score-card" aria-label="Lead intelligence score card">
+        <div class="score-header">
+            <div>
+                <h3 class="card-title">Lead Intelligence Score</h3>
+                <span class={badgeClass}>{classification}</span>
+            </div>
+            <div class="score-ring-wrap">
+                <svg viewBox="0 0 100 100" class="score-svg" role="img" aria-label={scoreAriaLabel}>
+                    <circle cx="50" cy="50" r="38" class="ring-bg"></circle>
+                    <circle cx="50" cy="50" r="38" class={ringClass} style={ringStyle}></circle>
+                    <text x="50" y="55" text-anchor="middle" class="score-num">{score}</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="factor-grid slds-grid slds-wrap slds-gutters_xx-small slds-m-bottom_small">
+            <div class="slds-col slds-size_1-of-2 slds-m-bottom_xx-small">
+                <div class="factor-box">
+                    <span class="factor-label">Budget Fit</span>
+                    <span class="factor-val">{budgetFit}</span>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-m-bottom_xx-small">
+                <div class="factor-box">
+                    <span class="factor-label">Interest</span>
+                    <span class="factor-val">{customerInterest}</span>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="factor-box">
+                    <span class="factor-label">Timeline</span>
+                    <span class="factor-val">{purchaseTimeline}</span>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <div class="factor-box">
+                    <span class="factor-label">Engagement</span>
+                    <span class="factor-val">{engagementCount}</span>
+                </div>
+            </div>
+        </div>
+
+        <template lwc:if={recommendation}>
+            <div class="rec-box slds-m-bottom_small">
+                <strong>Recommendation:</strong> {recommendation}
+            </div>
+        </template>
+
+        <template lwc:if={explanation}>
+            <div class="explain-box slds-m-bottom_small">
+                <div class="sub-label">Score Breakdown</div>
+                <p>{explanation}</p>
+            </div>
+        </template>
+
+        <lightning-button
+            label="Recalculate Score"
+            icon-name="utility:refresh"
+            variant="brand-outline"
+            onclick={handleRecalculate}
+            disabled={isBusy}
+            stretch
+        ></lightning-button>
+    </article>
+</template>

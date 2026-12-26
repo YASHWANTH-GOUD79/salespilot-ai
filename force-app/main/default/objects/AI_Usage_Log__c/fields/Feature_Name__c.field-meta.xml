@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Feature_Name__c</fullName>
+    <description>AI feature invoked.</description>
+    <label>Feature Name</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Lead Analysis</fullName>
+                <default>false</default>
+                <label>Lead Analysis</label>
+            </value>
+            <value>
+                <fullName>Customer Summary</fullName>
+                <default>false</default>
+                <label>Customer Summary</label>
+            </value>
+            <value>
+                <fullName>Email Draft</fullName>
+                <default>false</default>
+                <label>Email Draft</label>
+            </value>
+            <value>
+                <fullName>Next Action</fullName>
+                <default>false</default>
+                <label>Next Action</label>
+            </value>
+            <value>
+                <fullName>Objection Analysis</fullName>
+                <default>false</default>
+                <label>Objection Analysis</label>
+            </value>
+            <value>
+                <fullName>Opportunity Risk</fullName>
+                <default>false</default>
+                <label>Opportunity Risk</label>
+            </value>
+            <value>
+                <fullName>Performance Summary</fullName>
+                <default>false</default>
+                <label>Performance Summary</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

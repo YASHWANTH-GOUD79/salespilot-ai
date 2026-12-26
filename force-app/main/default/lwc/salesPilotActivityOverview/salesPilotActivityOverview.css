@@ -1,0 +1,40 @@
+.panel-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1.125rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.panel-title { font-size: 1rem; font-weight: 700; color: #0f172a; }
+
+.panel-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #334155;
+    background: #f1f5f9;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+}
+
+.table-scroll { overflow-x: auto; }
+.perf-table { font-size: 0.8125rem; }
+.num-col { text-align: right; white-space: nowrap; }
+.rep-name { font-weight: 600; color: #0f172a; white-space: nowrap; }
+.won-col { color: #059669; font-weight: 600; }
+.done-badge { color: #059669; font-weight: 700; }
+.overdue-badge { color: #d97706; font-weight: 700; }
+
+.empty-state {
+    text-align: center;
+    padding: 1.5rem 0.75rem;
+    color: #64748b;
+    font-size: 0.8125rem;
+}

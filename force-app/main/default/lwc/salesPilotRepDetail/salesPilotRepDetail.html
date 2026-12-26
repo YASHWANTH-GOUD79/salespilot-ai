@@ -1,0 +1,39 @@
+<template>
+    <article class="detail-card" aria-label="Representative detail">
+        <div class="detail-head slds-m-bottom_medium">
+            <lightning-button label="Back to Team View" icon-name="utility:back" variant="neutral" onclick={handleBack}></lightning-button>
+            <h2 class="rep-title">{repName}</h2>
+        </div>
+
+        <div class="slds-grid slds-wrap slds-gutters_small">
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12 slds-m-bottom_small">
+                <div class="stat-box"><span class="s-lbl">Leads Assigned</span><span class="s-val">{leadsOwned}</span></div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12 slds-m-bottom_small">
+                <div class="stat-box"><span class="s-lbl">Leads Converted</span><span class="s-val">{convertedLeads}</span></div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12 slds-m-bottom_small">
+                <div class="stat-box"><span class="s-lbl">Conversion Rate</span><span class="s-val">{conversionRate}%</span></div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12 slds-m-bottom_small">
+                <div class="stat-box"><span class="s-lbl">Open Opportunities</span><span class="s-val">{openOpps}</span></div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12 slds-m-bottom_small">
+                <div class="stat-box"><span class="s-lbl">Pipeline Revenue</span><span class="s-val"><lightning-formatted-number value={pipelineAmount} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number></span></div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12 slds-m-bottom_small">
+                <div class="stat-box"><span class="s-lbl">Won Revenue</span><span class="s-val won"><lightning-formatted-number value={wonRevenue} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number></span></div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12 slds-m-bottom_small">
+                <div class="stat-box"><span class="s-lbl">Completed Follow-Ups</span><span class="s-val">{completedFollowUps}</span></div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12 slds-m-bottom_small">
+                <div class="stat-box"><span class="s-lbl">Overdue Follow-Ups</span><span class="s-val overdue">{overdueFollowUps}</span></div>
+            </div>
+        </div>
+
+        <div class="note-box">
+            Per-representative weighted pipeline is not returned by <code>SalesAnalyticsService.RepPerformance</code>; weighted pipeline forecast is shown at the team level.
+        </div>
+    </article>
+</template>

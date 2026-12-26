@@ -1,0 +1,35 @@
+<template>
+    <section
+        class={columnClass}
+        ondragover={handleDragOver}
+        ondragleave={handleDragLeave}
+        ondrop={handleDrop}
+        aria-label={stageName}
+    >
+        <header class="col-header">
+            <div class="col-title-row">
+                <h3 class="col-title">{stageName}</h3>
+                <span class="col-count">{dealCount}</span>
+            </div>
+            <div class="col-totals">
+                <span>
+                    <lightning-formatted-number value={totalAmount} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+                </span>
+                <span class="weighted-total" title="Weighted pipeline (Amount × Probability)">
+                    W: <lightning-formatted-number value={weightedAmount} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+                </span>
+            </div>
+        </header>
+
+        <div class="col-body">
+            <template lwc:if={hasDeals}>
+                <template for:each={opportunities} for:item="opp">
+                    <c-sales-pilot-opportunity-card key={opp.Id} opportunity={opp}></c-sales-pilot-opportunity-card>
+                </template>
+            </template>
+            <template lwc:else>
+                <div class="col-empty">Drop a deal here or create one in this stage.</div>
+            </template>
+        </div>
+    </section>
+</template>

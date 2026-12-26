@@ -1,0 +1,63 @@
+<template>
+    <article class="timeline-card" aria-label="Lead activity and insights timeline">
+        <h3 class="card-title slds-m-bottom_small">Sales Interactions &amp; Insights</h3>
+
+        <div class="sub-label">Recent Interactions ({interactionCount})</div>
+        <template lwc:if={hasInteractions}>
+            <ul class="item-list slds-m-bottom_medium">
+                <template for:each={interactionRows} for:item="item">
+                    <li key={item.Id} class="item-row">
+                        <div class="item-top">
+                            <span class="item-type">{item.Interaction_Type__c}</span>
+                            <span class="item-date">
+                                <lightning-formatted-date-time value={item.Interaction_Date__c} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                            </span>
+                        </div>
+                        <div class="item-meta">
+                            <span class="pill">Outcome: {item.outcomeLabel}</span>
+                            <span class="pill">Sentiment: {item.sentimentLabel}</span>
+                        </div>
+                        <template lwc:if={item.Notes__c}>
+                            <p class="item-notes">{item.Notes__c}</p>
+                        </template>
+                    </li>
+                </template>
+            </ul>
+        </template>
+        <template lwc:else>
+            <div class="empty-inline slds-m-bottom_medium">No Sales Interactions logged for this Lead yet.</div>
+        </template>
+
+        <div class="sub-label">Score &amp; AI Insights ({insightCount})</div>
+        <template lwc:if={hasInsights}>
+            <ul class="item-list">
+                <template for:each={insightRows} for:item="ins">
+                    <li key={ins.Id} class="item-row">
+                        <div class="item-top">
+                            <span class="item-type">{ins.Insight_Type__c}</span>
+                            <span class="pill">{ins.Approval_Status__c}</span>
+                        </div>
+                        <div class="item-meta">
+                            <span class="meta-text">{ins.Source__c}</span>
+                            <template lwc:if={ins.Score_Snapshot__c}>
+                                <span class="meta-text">&bull; Score: {ins.Score_Snapshot__c}/100</span>
+                            </template>
+                        </div>
+                        <template lwc:if={ins.Summary__c}>
+                            <p class="item-notes">{ins.Summary__c}</p>
+                        </template>
+                        <template lwc:if={ins.isPendingReview}>
+                            <div class="approval-actions slds-m-top_xx-small">
+                                <lightning-button label="Approve" variant="success" data-id={ins.Id} data-status="Approved" onclick={handleApproval} class="slds-m-right_x-small"></lightning-button>
+                                <lightning-button label="Reject" variant="destructive-text" data-id={ins.Id} data-status="Rejected" onclick={handleApproval}></lightning-button>
+                            </div>
+                        </template>
+                    </li>
+                </template>
+            </ul>
+        </template>
+        <template lwc:else>
+            <div class="empty-inline">No insights recorded yet.</div>
+        </template>
+    </article>
+</template>

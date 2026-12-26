@@ -1,0 +1,23 @@
+<template>
+    <div class="slds-grid slds-wrap slds-gutters_small" role="region" aria-label="Team performance KPIs">
+        <template for:each={cards} for:item="c">
+            <div key={c.key} class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_4-of-12 slds-m-bottom_small">
+                <div class={c.cssClass}>
+                    <div class="kpi-label">{c.label}</div>
+                    <div class="kpi-val">
+                        <template lwc:if={c.isCurrency}>
+                            <lightning-formatted-number value={c.value} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+                        </template>
+                        <template lwc:elseif={c.isPercent}>
+                            <lightning-formatted-number value={c.value} maximum-fraction-digits="1"></lightning-formatted-number>%
+                        </template>
+                        <template lwc:else>
+                            <lightning-formatted-number value={c.value}></lightning-formatted-number>
+                        </template>
+                    </div>
+                    <div class="kpi-sub">{c.sub}</div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

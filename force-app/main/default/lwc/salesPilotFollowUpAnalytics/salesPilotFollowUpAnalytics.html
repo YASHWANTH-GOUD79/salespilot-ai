@@ -1,0 +1,51 @@
+<template>
+    <article class="panel-card" aria-label="Follow-up analytics">
+        <div class="panel-header">
+            <h2 class="panel-title">Follow-Up Execution</h2>
+            <span class="panel-badge">{completionRate}% Done</span>
+        </div>
+
+        <template lwc:if={hasData}>
+            <div class="ring-layout slds-grid slds-wrap slds-grid_vertical-align-center">
+                <div class="slds-col slds-size_1-of-1 slds-small-size_5-of-12 ring-wrap">
+                    <svg viewBox="0 0 120 120" class="ring-svg" role="img" aria-label={ringAriaLabel}>
+                        <circle cx="60" cy="60" r="46" class="ring-track"></circle>
+                        <circle cx="60" cy="60" r="46" class="ring-progress" style={ringStyle}></circle>
+                        <text x="60" y="57" text-anchor="middle" class="ring-number">{completionRate}%</text>
+                        <text x="60" y="73" text-anchor="middle" class="ring-sub">Completed</text>
+                    </svg>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-small-size_7-of-12">
+                    <template for:each={statusRows} for:item="row">
+                        <div key={row.label} class="stat-row">
+                            <span class="dot-label">
+                                <span class={row.dotClass}></span>
+                                {row.label}
+                            </span>
+                            <span class="stat-val">{row.count}</span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <template lwc:if={hasPriorities}>
+                <div class="sub-heading slds-m-top_medium">By Priority</div>
+                <div class="priority-pills">
+                    <template for:each={priorityRows} for:item="p">
+                        <span key={p.label} class="prio-pill">
+                            {p.label}: <strong>{p.count}</strong>
+                        </span>
+                    </template>
+                </div>
+            </template>
+        </template>
+
+        <template lwc:else>
+            <div class="empty-state">
+                <lightning-icon icon-name="utility:info" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                <p>No SalesPilot follow-up tasks found for the selected range.</p>
+            </div>
+        </template>
+    </article>
+</template>

@@ -1,0 +1,29 @@
+<template>
+    <article class="board-card" aria-label="Sales representative leaderboard">
+        <div class="board-head">
+            <h2 class="board-title">Sales Representative Leaderboard</h2>
+            <span class="sort-note">Click any column to sort (no fabricated ranking score)</span>
+        </div>
+
+        <template lwc:if={hasReps}>
+            <div class="table-scroll">
+                <lightning-datatable
+                    key-field="rowKey"
+                    data={sortedRows}
+                    columns={columns}
+                    sorted-by={sortedBy}
+                    sorted-direction={sortDirection}
+                    onsort={handleSort}
+                    onrowaction={handleRowAction}
+                    hide-checkbox-column
+                ></lightning-datatable>
+            </div>
+        </template>
+        <template lwc:else>
+            <div class="empty-state">
+                <lightning-icon icon-name="utility:groups" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                <p>No representative performance data available for this date range.</p>
+            </div>
+        </template>
+    </article>
+</template>

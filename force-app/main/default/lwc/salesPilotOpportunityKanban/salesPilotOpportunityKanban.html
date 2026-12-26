@@ -1,0 +1,30 @@
+<template>
+    <div class="board-scroll" role="region" aria-label="Opportunity pipeline Kanban board">
+        <template lwc:if={isLoading}>
+            <div class="loading-box">
+                <lightning-spinner alternative-text="Loading pipeline board" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={hasColumns}>
+            <div class="board-row">
+                <template for:each={columns} for:item="col">
+                    <c-sales-pilot-opportunity-column
+                        key={col.stageName}
+                        stage-name={col.stageName}
+                        opportunities={col.opportunities}
+                        total-amount={col.totalAmount}
+                        weighted-amount={col.weightedAmount}
+                    ></c-sales-pilot-opportunity-column>
+                </template>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <div class="empty-board">
+                <lightning-icon icon-name="standard:opportunity" size="medium" class="slds-m-bottom_small"></lightning-icon>
+                <p>No opportunities match the current filters.</p>
+            </div>
+        </template>
+    </div>
+</template>

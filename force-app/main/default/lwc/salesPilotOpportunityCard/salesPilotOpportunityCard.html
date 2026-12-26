@@ -1,0 +1,38 @@
+<template>
+    <article
+        class="deal-card"
+        draggable={isDraggable}
+        ondragstart={handleDragStart}
+        onclick={handleSelect}
+        tabindex="0"
+        role="button"
+        aria-label={cardAriaLabel}
+        onkeydown={handleKeyDown}
+    >
+        <div class="card-top">
+            <h4 class="deal-name" title={opportunity.Name}>{opportunity.Name}</h4>
+            <span class={healthClass}>{healthLabel}</span>
+        </div>
+
+        <template lwc:if={accountName}>
+            <div class="deal-account">{accountName}</div>
+        </template>
+
+        <div class="deal-amount">
+            <lightning-formatted-number value={amount} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+            <span class="deal-prob">{probability}%</span>
+        </div>
+
+        <div class="card-meta">
+            <span>
+                <template lwc:if={opportunity.CloseDate}>
+                    Close: <lightning-formatted-date-time value={opportunity.CloseDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
+                </template>
+                <template lwc:else>No close date</template>
+            </span>
+            <span class="health-score">{healthScore}/100</span>
+        </div>
+
+        <div class="card-owner">{ownerName}</div>
+    </article>
+</template>

@@ -1,0 +1,54 @@
+<template>
+    <article class="panel-card" aria-label="Sales representative activity overview">
+        <div class="panel-header">
+            <h2 class="panel-title">Sales Team Performance</h2>
+            <span class="panel-badge">{repCount} Reps</span>
+        </div>
+
+        <template lwc:if={hasReps}>
+            <div class="table-scroll">
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer perf-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Representative</th>
+                            <th scope="col" class="num-col">Leads</th>
+                            <th scope="col" class="num-col">Conv. %</th>
+                            <th scope="col" class="num-col">Open Opps</th>
+                            <th scope="col" class="num-col">Pipeline</th>
+                            <th scope="col" class="num-col">Won Revenue</th>
+                            <th scope="col" class="num-col">Done / Overdue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="rep">
+                            <tr key={rep.key}>
+                                <td class="rep-name">{rep.repName}</td>
+                                <td class="num-col">{rep.leadsOwned}</td>
+                                <td class="num-col">{rep.conversionRate}%</td>
+                                <td class="num-col">{rep.openOpportunities}</td>
+                                <td class="num-col">
+                                    <lightning-formatted-number value={rep.pipelineAmount} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+                                </td>
+                                <td class="num-col won-col">
+                                    <lightning-formatted-number value={rep.wonRevenue} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+                                </td>
+                                <td class="num-col">
+                                    <span class="done-badge">{rep.completedFollowUps}</span>
+                                    /
+                                    <span class="overdue-badge">{rep.overdueFollowUps}</span>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <div class="empty-state">
+                <lightning-icon icon-name="utility:groups" size="small" class="slds-m-bottom_x-small"></lightning-icon>
+                <p>No representative activity found for the selected date range.</p>
+            </div>
+        </template>
+    </article>
+</template>

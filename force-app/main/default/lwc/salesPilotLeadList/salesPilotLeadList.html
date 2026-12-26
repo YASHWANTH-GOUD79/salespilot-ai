@@ -1,0 +1,54 @@
+<template>
+    <article class="table-card" aria-label="Leads list">
+        <div class="table-header">
+            <span class="table-title">Leads ({totalCount})</span>
+            <span class="page-info">Page {pageNumber} of {totalPages}</span>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="loading-box">
+                <lightning-spinner alternative-text="Loading leads" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={hasRows}>
+            <div class="table-scroll">
+                <lightning-datatable
+                    key-field="Id"
+                    data={displayRows}
+                    columns={columns}
+                    sorted-by={sortedBy}
+                    sorted-direction={sortDirection}
+                    onsort={handleSort}
+                    onrowaction={handleRowAction}
+                    hide-checkbox-column
+                ></lightning-datatable>
+            </div>
+
+            <div class="pager">
+                <lightning-button
+                    label="Previous"
+                    icon-name="utility:chevronleft"
+                    onclick={handlePrev}
+                    disabled={isFirstPage}
+                ></lightning-button>
+                <span class="pager-meta">Showing {startItem}&ndash;{endItem} of {totalCount}</span>
+                <lightning-button
+                    label="Next"
+                    icon-name="utility:chevronright"
+                    icon-position="right"
+                    onclick={handleNext}
+                    disabled={isLastPage}
+                ></lightning-button>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <div class="empty-state">
+                <lightning-icon icon-name="standard:lead" size="medium" class="slds-m-bottom_small"></lightning-icon>
+                <h3 class="empty-title">No leads found</h3>
+                <p class="empty-sub">Try adjusting your filters or create a new Lead.</p>
+            </div>
+        </template>
+    </article>
+</template>

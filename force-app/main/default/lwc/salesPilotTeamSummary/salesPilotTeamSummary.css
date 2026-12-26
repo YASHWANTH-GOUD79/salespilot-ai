@@ -1,0 +1,12 @@
+.summary-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 0.9rem 1rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.sum-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem; }
+.sum-title { font-size: 1rem; font-weight: 700; color: #0f172a; }
+.sum-sub { font-size: 0.8125rem; color: #64748b; }
+.rep-pill { font-size: 0.75rem; font-weight: 700; background: #eff6ff; color: #0176d3; padding: 0.2rem 0.7rem; border-radius: 999px; }
+.sum-note { font-size: 0.72rem; color: #94a3b8; }

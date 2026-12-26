@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0176D3</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>AI-Powered Sales and Lead Intelligence Management System.</description>
+    <formFactors>Large</formFactors>
+    <formFactors>Small</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <label>SalesPilot AI</label>
+    <navType>Standard</navType>
+    <tabs>standard-home</tabs>
+    <tabs>SalesPilot_Dashboard</tabs>
+    <tabs>SalesPilot_Leads</tabs>
+    <tabs>SalesPilot_Opportunities</tabs>
+    <tabs>SalesPilot_FollowUps</tabs>
+    <tabs>SalesPilot_Reps</tabs>
+    <tabs>SalesPilot_AI_Assistant</tabs>
+    <tabs>standard-Lead</tabs>
+    <tabs>standard-Opportunity</tabs>
+    <tabs>standard-Campaign</tabs>
+    <tabs>standard-Task</tabs>
+    <tabs>Lead_Insight__c</tabs>
+    <tabs>Sales_Interaction__c</tabs>
+    <tabs>Sales_Target__c</tabs>
+    <tabs>AI_Usage_Log__c</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

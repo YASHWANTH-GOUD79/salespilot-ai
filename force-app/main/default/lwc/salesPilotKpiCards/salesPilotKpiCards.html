@@ -1,0 +1,78 @@
+<template>
+    <div class="kpi-container" role="region" aria-label="Key performance indicators">
+        <div class="section-label">Leads Overview</div>
+        <div class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_medium">
+            <template for:each={leadCards} for:item="card">
+                <div key={card.key} class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                    <div class={card.cssClass} tabindex="0" aria-label={card.ariaLabel}>
+                        <div class="kpi-header">
+                            <span class="kpi-label">{card.label}</span>
+                            <lightning-icon icon-name={card.icon} size="x-small" class="kpi-icon"></lightning-icon>
+                        </div>
+                        <div class="kpi-value">
+                            <template lwc:if={card.isCurrency}>
+                                <lightning-formatted-number value={card.value} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+                            </template>
+                            <template lwc:elseif={card.isPercent}>
+                                <lightning-formatted-number value={card.value} maximum-fraction-digits="1"></lightning-formatted-number>%
+                            </template>
+                            <template lwc:else>
+                                <lightning-formatted-number value={card.value}></lightning-formatted-number>
+                            </template>
+                        </div>
+                        <div class="kpi-sub">{card.sublabel}</div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div class="section-label">Opportunities &amp; Revenue</div>
+        <div class="slds-grid slds-wrap slds-gutters_small slds-m-bottom_medium">
+            <template for:each={opportunityCards} for:item="card">
+                <div key={card.key} class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                    <div class={card.cssClass} tabindex="0" aria-label={card.ariaLabel}>
+                        <div class="kpi-header">
+                            <span class="kpi-label">{card.label}</span>
+                            <lightning-icon icon-name={card.icon} size="x-small" class="kpi-icon"></lightning-icon>
+                        </div>
+                        <div class="kpi-value">
+                            <template lwc:if={card.isCurrency}>
+                                <lightning-formatted-number value={card.value} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+                            </template>
+                            <template lwc:elseif={card.isPercent}>
+                                <lightning-formatted-number value={card.value} maximum-fraction-digits="1"></lightning-formatted-number>%
+                            </template>
+                            <template lwc:else>
+                                <lightning-formatted-number value={card.value}></lightning-formatted-number>
+                            </template>
+                        </div>
+                        <div class="kpi-sub">{card.sublabel}</div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div class="section-label">Follow-Up Execution</div>
+        <div class="slds-grid slds-wrap slds-gutters_small">
+            <template for:each={followUpCards} for:item="card">
+                <div key={card.key} class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-large-size_3-of-12 slds-m-bottom_small">
+                    <div class={card.cssClass} tabindex="0" aria-label={card.ariaLabel}>
+                        <div class="kpi-header">
+                            <span class="kpi-label">{card.label}</span>
+                            <lightning-icon icon-name={card.icon} size="x-small" class="kpi-icon"></lightning-icon>
+                        </div>
+                        <div class="kpi-value">
+                            <template lwc:if={card.isPercent}>
+                                <lightning-formatted-number value={card.value} maximum-fraction-digits="1"></lightning-formatted-number>%
+                            </template>
+                            <template lwc:else>
+                                <lightning-formatted-number value={card.value}></lightning-formatted-number>
+                            </template>
+                        </div>
+                        <div class="kpi-sub">{card.sublabel}</div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,34 @@
+<template>
+    <article class="ctx-card" aria-label="AI context category selector">
+        <h3 class="ctx-title">Context Scope</h3>
+        <lightning-combobox
+            label="CRM Context Category"
+            value={selectedCategory}
+            options={categoryOptions}
+            onchange={handleCategoryChange}
+            disabled={isBusy}
+        ></lightning-combobox>
+
+        <template lwc:if={needsRecordId}>
+            <div class="rec-note slds-m-top_x-small">
+                Open this assistant on a Lead/Opportunity record page or paste an authorized Record ID when needed.
+            </div>
+        </template>
+
+        <template lwc:if={contextNote}>
+            <div class="privacy-box slds-m-top_small">
+                <lightning-icon icon-name="utility:lock" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                <span>{contextNote}</span>
+            </div>
+        </template>
+
+        <div class="guardrail-box slds-m-top_small">
+            <strong>Safety Guardrails</strong>
+            <ul class="g-list">
+                <li>Names, emails, phones, and IDs are stripped before sending.</li>
+                <li>AI cannot edit records or send emails automatically.</li>
+                <li>Prompts are not stored in browser storage.</li>
+            </ul>
+        </div>
+    </article>
+</template>

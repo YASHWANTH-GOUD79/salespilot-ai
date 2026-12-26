@@ -1,0 +1,52 @@
+<template>
+    <div class="filter-bar slds-p-around_small" role="region" aria-label="Sales rep performance filters">
+        <div class="slds-grid slds-wrap slds-grid_vertical-align-end slds-gutters_small">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                <lightning-combobox
+                    label="Date Range"
+                    value={selectedRange}
+                    options={rangeOptions}
+                    onchange={handleRangeChange}
+                    disabled={isLoading}
+                ></lightning-combobox>
+            </div>
+
+            <template lwc:if={isCustom}>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_2-of-12">
+                    <lightning-input type="date" label="Start Date" value={customStart} onchange={handleStartChange} disabled={isLoading}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_2-of-12">
+                    <lightning-input type="date" label="End Date" value={customEnd} onchange={handleEndChange} disabled={isLoading}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-12">
+                    <lightning-button variant="brand" label="Apply" onclick={handleApply} disabled={isLoading}></lightning-button>
+                </div>
+            </template>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                <lightning-input
+                    type="search"
+                    label="Find Rep"
+                    placeholder="Filter by name..."
+                    value={searchTerm}
+                    onchange={handleSearchChange}
+                ></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-12 slds-col_bump-left actions-col">
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    alternative-text="Refresh team performance"
+                    title="Refresh"
+                    variant="border-filled"
+                    onclick={handleRefresh}
+                    disabled={isLoading}
+                ></lightning-button-icon>
+            </div>
+        </div>
+
+        <template lwc:if={validationError}>
+            <div class="validation-msg slds-m-top_x-small" role="alert">{validationError}</div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,73 @@
+<template>
+    <div class="filter-bar slds-p-around_small" role="region" aria-label="Dashboard filters">
+        <div class="slds-grid slds-wrap slds-grid_vertical-align-end slds-gutters_small">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-large-size_3-of-12">
+                <lightning-combobox
+                    name="rangePreset"
+                    label="Date Range"
+                    value={selectedRange}
+                    options={rangeOptions}
+                    onchange={handleRangeChange}
+                    disabled={isLoading}
+                ></lightning-combobox>
+            </div>
+
+            <template lwc:if={isCustomRange}>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12 slds-large-size_2-of-12">
+                    <lightning-input
+                        type="date"
+                        name="customStart"
+                        label="Start Date"
+                        value={customStart}
+                        onchange={handleStartChange}
+                        disabled={isLoading}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12 slds-large-size_2-of-12">
+                    <lightning-input
+                        type="date"
+                        name="customEnd"
+                        label="End Date"
+                        value={customEnd}
+                        onchange={handleEndChange}
+                        disabled={isLoading}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-12 slds-large-size_2-of-12">
+                    <lightning-button
+                        variant="brand"
+                        label="Apply"
+                        onclick={handleApplyCustom}
+                        disabled={isLoading}
+                        class="apply-btn"
+                    ></lightning-button>
+                </div>
+            </template>
+
+            <div class="slds-col slds-size_1-of-1 slds-large-size_3-of-12 slds-col_bump-left refresh-meta">
+                <div class="slds-grid slds-grid_align-end slds-grid_vertical-align-center">
+                    <template lwc:if={lastRefreshedLabel}>
+                        <span class="refreshed-text slds-m-right_small" title="Last refreshed timestamp">
+                            Updated {lastRefreshedLabel}
+                        </span>
+                    </template>
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        alternative-text="Refresh dashboard"
+                        title="Refresh dashboard"
+                        variant="border-filled"
+                        onclick={handleRefresh}
+                        disabled={isLoading}
+                    ></lightning-button-icon>
+                </div>
+            </div>
+        </div>
+
+        <template lwc:if={validationError}>
+            <div class="validation-msg slds-m-top_x-small" role="alert">
+                <lightning-icon icon-name="utility:warning" size="xx-small" variant="warning" class="slds-m-right_xx-small"></lightning-icon>
+                {validationError}
+            </div>
+        </template>
+    </div>
+</template>

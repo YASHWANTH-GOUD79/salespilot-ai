@@ -1,0 +1,86 @@
+.panel-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1.125rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    height: 100%;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.panel-title { font-size: 1rem; font-weight: 700; color: #0f172a; }
+
+.panel-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #059669;
+    background: #ecfdf5;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+}
+
+.ring-wrap { display: flex; justify-content: center; }
+.ring-svg { width: 120px; height: 120px; }
+.ring-track { fill: none; stroke: #e2e8f0; stroke-width: 10; }
+.ring-progress {
+    fill: none;
+    stroke: #10b981;
+    stroke-width: 10;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 60px 60px;
+    transition: stroke-dashoffset 0.35s ease;
+}
+
+.ring-number { font-size: 1.25rem; font-weight: 700; fill: #0f172a; }
+.ring-sub { font-size: 0.65rem; fill: #64748b; }
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.8125rem;
+}
+
+.stat-row:last-child { border-bottom: none; }
+.dot-label { display: flex; align-items: center; gap: 0.45rem; color: #334155; }
+.stat-val { font-weight: 700; color: #0f172a; }
+
+.dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; display: inline-block; }
+.dot-blue { background: #0176d3; }
+.dot-emerald { background: #10b981; }
+.dot-amber { background: #f59e0b; }
+.dot-red { background: #ef4444; }
+
+.sub-heading {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+}
+
+.priority-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.prio-pill {
+    font-size: 0.75rem;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 1.5rem 0.75rem;
+    color: #64748b;
+    font-size: 0.8125rem;
+}
